@@ -257,4 +257,44 @@ const BRIEFE=[
   de:["Ein Häuschen aus Lehm","Die Schwalbe baut ihr Nest aus kleinen Lehmkugeln. Jede einzelne bringt sie im Schnabel herbei. Meist liegt das Nest unter einem Dach, ganz nah bei den Menschen."]}],
  ["380 130 384 240",{ru:["Дорога в Африку","Осенью наши ласточки улетают в тёплую Африку. А весной возвращаются за тысячи километров, часто к тому же самому дому."],
   de:["Der Weg nach Afrika","Im Herbst fliegen unsere Schwalben ins warme Afrika. Im Frühling kommen sie Tausende Kilometer zurück, oft zum selben Haus."]}]],
- quellen:["https://en.wikipedia.org/wiki/Barn_swallow"]}];
+ quellen:["https://en.wikipedia.org/wiki/Barn_swallow"]},
+
+{id:"achtstunden",ort:{"ru": "Австралия", "de": "Australien"},andenken:{"ru": "будильник", "de": "ein Wecker"},
+ seiten:[
+ ["0 0 800 500",{ru:["Восемь часов", "В 1856 году каменщики в Мельбурне отложили инструменты и пошли к парламенту. Они хотели работать восемь часов в день, а не десять. И добились своего, да ещё за ту же плату!"],
+  de:["Acht Stunden", "Im Jahr 1856 legten Steinmetze in Melbourne ihr Werkzeug hin und zogen zum Parlament. Sie wollten acht Stunden am Tag arbeiten statt zehn. Und sie schafften es, sogar bei gleichem Lohn!"]}],
+ ["214 160 314 196",{ru:["Три восьмёрки", "Девиз был простой: восемь часов на труд, восемь на отдых и восемь на сон. Его придумал ещё в 1817 году Роберт Оуэн. А ведь он сам был владельцем фабрики!"],
+  de:["Dreimal die Acht", "Das Motto war einfach: acht Stunden für die Arbeit, acht für die Freizeit und acht für den Schlaf. Robert Owen hatte es schon 1817 geprägt. Dabei gehörte ihm selbst eine Fabrik!"]}],
+ ["470 122 280 175",{ru:["Вечер для себя", "В Германии восьмичасовой день ввели в 1918 году, в России в 1917-м. Так у многих появился вечер: для семьи, для книги, для чая с подругой."],
+  de:["Ein Abend für sich", "In Deutschland kam der Achtstundentag 1918, in Russland 1917. So bekamen viele einen Abend: für die Familie, für ein Buch, für einen Tee mit der Freundin."]}]],
+ quellen:["https://en.wikipedia.org/wiki/Eight-hour_day", "https://ergo.slv.vic.gov.au/explore-history/fight-rights/workers-rights/winning-8-hour-day", "https://www.dhm.de/lemo/kapitel/weimarer-republik/industrie-und-wirtschaft/achtstundentag.html"]},
+
+{id:"frauentag",ort:{"ru": "Дания", "de": "Dänemark"},andenken:{"ru": "веточка мимозы", "de": "ein Mimosenzweig"},
+ seiten:[
+ ["0 0 800 500",{ru:["Как придумали женский день", "В 1910 году в Копенгагене собрались женщины из разных стран. Клара Цеткин и её подруги предложили: пусть каждый год будет женский день! Тогда его точную дату ещё не назвали."],
+  de:["Wie der Frauentag entstand", "1910 trafen sich in Kopenhagen Frauen aus vielen Ländern. Clara Zetkin und ihre Mitstreiterinnen schlugen vor: Jedes Jahr soll es einen Frauentag geben! Ein festes Datum hatte er damals noch nicht."]}],
+ ["240 130 320 200",{ru:["Право голоса", "Главным желанием было право голосовать. В 1911 году на первый женский день вышло больше миллиона человек. В Германии женщины получили это право в 1918 году."],
+  de:["Das Recht zu wählen", "Der größte Wunsch war das Wahlrecht. 1911 kamen zum ersten Frauentag über eine Million Menschen. In Deutschland bekamen die Frauen dieses Recht im Jahr 1918."]}],
+ ["150 296 400 250",{ru:["Почему восьмое марта?", "8 марта 1917 года в Петрограде на улицу вышли работницы-ткачихи. Они просили хлеба и мира. В память об этом дне и выбрали дату, которую ты знаешь."],
+  de:["Warum der 8. März?", "Am 8. März 1917 gingen in Petrograd Textilarbeiterinnen auf die Straße. Sie forderten Brot und Frieden. Zur Erinnerung an sie wählte man das Datum, das du kennst."]}]],
+ quellen:["https://en.wikipedia.org/wiki/International_Women%27s_Day", "https://en.wikipedia.org/wiki/Clara_Zetkin", "https://en.wikipedia.org/wiki/Women%27s_suffrage"]},
+
+{id:"laden",ort:{"ru": "Англия", "de": "England"},andenken:{"ru": "мешочек муки", "de": "ein Säckchen Mehl"},
+ seiten:[
+ ["0 0 800 500",{ru:["Магазин для своих", "Зимой 1844 года ткачи и другие рабочие английского города Рочдейл сложили свои сбережения. 21 декабря они открыли маленький магазин, который принадлежал им всем вместе."],
+  de:["Ein Laden, der allen gehört", "Im Winter 1844 legten Weber und andere Arbeiter in der englischen Stadt Rochdale ihr Erspartes zusammen. Am 21. Dezember eröffneten sie einen kleinen Laden, der ihnen allen gemeinsam gehörte."]}],
+ ["180 172 288 180",{ru:["Мука, масло, сахар", "Сначала на полках было совсем немного: масло, сахар, мука и овсяная крупа. Зато всё взвешивали честно. В те времена в муку иногда подмешивали мел!"],
+  de:["Mehl, Butter, Zucker", "Anfangs lag nur wenig in den Regalen: Butter, Zucker, Mehl und Haferflocken. Dafür wurde ehrlich gewogen. Damals mischte mancher Händler Kreide ins Mehl!"]}],
+ ["318 326 336 174",{ru:["Один человек, один голос", "Важные дела решали вместе, и у каждого был один голос, у богатого и у бедного. А прибыль делили: кто больше покупал, тот больше получал обратно."],
+  de:["Ein Mensch, eine Stimme", "Wichtiges entschieden sie gemeinsam, und jeder hatte eine Stimme, ob reich oder arm. Den Gewinn teilten sie: Wer mehr einkaufte, bekam auch mehr zurück."]}]],
+ quellen:["https://en.wikipedia.org/wiki/Rochdale_Society_of_Equitable_Pioneers", "https://en.wikipedia.org/wiki/Rochdale_Principles", "https://en.wikipedia.org/wiki/Cooperative"]},
+
+{id:"wien",ort:{"ru": "Австрия", "de": "Österreich"},andenken:{"ru": "красный домик", "de": "ein rotes Häuschen"},
+ seiten:[
+ ["0 0 800 500",{ru:["Дом длиной в километр", "В Вене стоит дом длиной больше километра! Он называется Карл-Маркс-Хоф, его построили в 1927–1930 годах. В нём было 1382 квартиры, примерно для пяти тысяч человек."],
+  de:["Ein Haus, einen Kilometer lang", "In Wien steht ein Haus, das über einen Kilometer lang ist! Es heißt Karl-Marx-Hof und wurde von 1927 bis 1930 gebaut. Es hatte 1382 Wohnungen für rund fünftausend Menschen."]}],
+ ["10 320 320 180",{ru:["Прачечная и детский сад", "Раньше многие рабочие семьи жили в тесноте и сырости. А здесь были свет и воздух, прачечная, баня, детский сад и библиотека. И всё в одном дворе!"],
+  de:["Waschküche und Kindergarten", "Vorher lebten viele Arbeiterfamilien eng und feucht. Hier gab es Licht und Luft, eine Wäscherei, ein Bad, einen Kindergarten und eine Bücherei. Und alles in einem Hof!"]}],
+ ["440 320 320 180",{ru:["Больше всего места садам", "Дома занимали меньше пятой части участка. Всё остальное отдали под сады и детские площадки. Поэтому во дворах так зелено."],
+  de:["Am meisten Platz für Gärten", "Die Häuser nahmen weniger als ein Fünftel der Fläche ein. Alles andere wurde zu Gärten und Spielplätzen. Darum ist es in den Höfen so grün."]}]],
+ quellen:["https://en.wikipedia.org/wiki/Karl-Marx-Hof", "https://en.wikipedia.org/wiki/Red_Vienna", "https://en.wikipedia.org/wiki/Gemeindebau"]}];

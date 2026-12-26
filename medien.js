@@ -1173,5 +1173,141 @@ const MEDIEN={
    "lizenz": "CC BY 3.0",
    "seite": "https://commons.wikimedia.org/wiki/File:Barn_swallow_(Hirundo_rustica)_in_Austria.webm"
   }
+ },
+ "achtstunden": {
+  "fotos": [
+   {
+    "f": "achtstunden-1.jpg",
+    "w": 800,
+    "h": 504,
+    "ru": "Знамя 1856 года: восемь часов труда, восемь часов досуга, восемь часов отдыха",
+    "de": "Das Banner von 1856: acht Stunden Arbeit, acht Stunden Freizeit, acht Stunden Ruhe",
+    "autor": "Autor unbekannt",
+    "lizenz": "Public domain",
+    "seite": "https://commons.wikimedia.org/wiki/File:8hoursday_banner_1856.jpg"
+   },
+   {
+    "f": "achtstunden-2.jpg",
+    "w": 900,
+    "h": 562,
+    "ru": "Шествие в честь восьмичасового дня, Мельбурн, около 1900 года",
+    "de": "Umzug zum Achtstundentag in Melbourne, um 1900",
+    "autor": "Autor unbekannt",
+    "lizenz": "Public domain",
+    "seite": "https://commons.wikimedia.org/wiki/File:Melbourne_eight_hour_day_march-c1900.jpg"
+   },
+   {
+    "f": "achtstunden-3.jpg",
+    "w": 900,
+    "h": 622,
+    "ru": "Ландыш, цветок Первомая во Франции",
+    "de": "Maiglöckchen, die Blume des 1. Mai in Frankreich",
+    "autor": "liz west",
+    "lizenz": "CC BY 2.0",
+    "seite": "https://commons.wikimedia.org/wiki/File:Lily_of_the_valley_777.jpg"
+   }
+  ]
+ },
+ "frauentag": {
+  "fotos": [
+   {
+    "f": "frauentag-1.jpg",
+    "w": 900,
+    "h": 1036,
+    "ru": "Клара Цеткин, 1897 год",
+    "de": "Clara Zetkin im Jahr 1897",
+    "autor": "Autor unbekannt",
+    "lizenz": "Public domain",
+    "seite": "https://commons.wikimedia.org/wiki/File:Clara_Zetkin.jpg"
+   },
+   {
+    "f": "frauentag-2.jpg",
+    "w": 900,
+    "h": 688,
+    "ru": "Москва, март 1956 года: женщины покупают цветы",
+    "de": "Moskau im März 1956: Frauen kaufen Blumen",
+    "autor": "А. Агапов, Главархив Москвы",
+    "lizenz": "CC BY 4.0",
+    "seite": "https://commons.wikimedia.org/wiki/File:History_of_International_Women%27s_Day_in_Moscow_01.jpg"
+   },
+   {
+    "f": "frauentag-3.jpg",
+    "w": 900,
+    "h": 676,
+    "ru": "Мимоза цветёт",
+    "de": "Blühende Mimose",
+    "autor": "marieValet",
+    "lizenz": "Public domain",
+    "seite": "https://commons.wikimedia.org/wiki/File:Mimosa2007.JPG"
+   }
+  ]
+ },
+ "laden": {
+  "fotos": [
+   {
+    "f": "laden-1.jpg",
+    "w": 900,
+    "h": 596,
+    "ru": "Тот самый магазин в Рочдейле, сегодня это музей",
+    "de": "Der Laden in Rochdale, heute ein Museum",
+    "autor": "Ben Sutherland",
+    "lizenz": "CC BY 2.0",
+    "seite": "https://commons.wikimedia.org/wiki/File:Rochdale_Pioneers_Museum,_Toad_Lane,_Rochdale_(8066784602).jpg"
+   },
+   {
+    "f": "laden-2.jpg",
+    "w": 900,
+    "h": 600,
+    "ru": "Внутри музея: бочки, доска и мешки",
+    "de": "Im Museum: Fässer, ein Brett und Säcke",
+    "autor": "Stephen McKay",
+    "lizenz": "CC BY-SA 2.0",
+    "seite": "https://commons.wikimedia.org/wiki/File:Rochdale_Pioneers_Museum_-_geograph.org.uk_-_8213473.jpg"
+   },
+   {
+    "f": "laden-3.jpg",
+    "w": 900,
+    "h": 744,
+    "ru": "Тринадцать основателей магазина, 1865 год",
+    "de": "Dreizehn der Gründer im Jahr 1865",
+    "autor": "Autor unbekannt",
+    "lizenz": "Public domain",
+    "seite": "https://commons.wikimedia.org/wiki/File:Rochdale_Society_of_Equitable_Pioneers_1865_photograph.jpg"
+   }
+  ]
+ },
+ "wien": {
+  "fotos": [
+   {
+    "f": "wien-1.jpg",
+    "w": 900,
+    "h": 540,
+    "ru": "Карл-Маркс-Хоф в Вене",
+    "de": "Der Karl-Marx-Hof in Wien",
+    "autor": "C.Stadler/Bwag",
+    "lizenz": "CC BY-SA 4.0",
+    "seite": "https://commons.wikimedia.org/wiki/File:D%C3%B6bling_(Wien)_-_Karl-Marx-Hof_(2).JPG"
+   },
+   {
+    "f": "wien-2.jpg",
+    "w": 900,
+    "h": 736,
+    "ru": "Бассейн в Амалиенбаде, 1920-е годы",
+    "de": "Das Schwimmbad im Amalienbad, 1920er-Jahre",
+    "autor": "Leo Wehrli",
+    "lizenz": "CC BY-SA 4.0",
+    "seite": "https://commons.wikimedia.org/wiki/File:ETH-BIB-Schwimmhalle,_Amalienbad,_Wien-Dia_247-02394.tif"
+   },
+   {
+    "f": "wien-3.jpg",
+    "w": 900,
+    "h": 600,
+    "ru": "Через большие арки проходят и люди, и автобусы",
+    "de": "Durch die großen Bögen passen Menschen und Busse",
+    "autor": "Paul Korecky",
+    "lizenz": "CC BY-SA 2.0",
+    "seite": "https://commons.wikimedia.org/wiki/File:2018-07-31_AT_Wien_19_D%C3%B6bling,_12.-Februar-Platz,_Karl-Marx-Hof,_kolda_4289,_N-BUS_P-NBUS-34_(49415931092).jpg"
+   }
+  ]
  }
 };

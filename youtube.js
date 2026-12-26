@@ -29,4 +29,8 @@ monarch:{"v": "e_ZP6Q7ahc8", "titel": "Бабочка монарх, странс
 pizza:{"v": "knCUI30UZ2w", "titel": "История пиццы", "kanal": "Юлия Большакова", "min": 30},
 wald:{"v": "fklwTCaZrds", "titel": "Белка: запасливый грызун", "kanal": "Планета Земля", "min": 9},
 machu:{"v": "zgBp8XiUR_c", "titel": "Город инков Мачу-Пикчу", "kanal": "Знай больше", "min": 7},
-schwalbe:{"v": "jebGgyMbgDo", "titel": "Ласточки: небесные акробаты", "kanal": "Планета Земля", "min": 10}};
+schwalbe:{"v": "jebGgyMbgDo", "titel": "Ласточки: небесные акробаты", "kanal": "Планета Земля", "min": 10},
+achtstunden:{"v": "rTHRRWbWmhc", "titel": "Как появился праздник 1 Мая", "kanal": "Коктейль знаний", "min": 1},
+frauentag:{"v": "kLgagzEgcN4", "titel": "Как появился праздник 8 Марта?", "kanal": "Интересно Знать", "min": 4},
+laden:{"v": "qBFo3yIwT8g", "titel": "Что такое кооператив?", "kanal": "ArtelMedia", "min": 2},
+wien:{"v": "otFQRZd2fQY", "titel": "Почему в Вене аренда жилья остаётся доступной", "kanal": "DW репортажи", "min": 7}};
