@@ -104,6 +104,13 @@ a.yt{gap:10px;padding:20px 16px;background:var(--rot);color:#fff;font-size:27px;
 .sehreng .lesen .haupt{font-size:22px;padding:6px 2px}
 /* Pfeil: unten geht es weiter */
 .weiterunten .knoepfe::after{content:"";position:absolute;right:-8px;top:-50px;width:50px;height:50px;border-radius:50%;border:3px solid #fff;background:var(--rot) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 9l7 7 7-7' fill='none' stroke='%23fff' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/34px no-repeat;pointer-events:none;animation:runter 1.5s ease-in-out infinite}@keyframes runter{50%{transform:translateY(-9px)}}
+/* Подсказки */
+.thema{display:flex;align-items:center;gap:16px;width:100%;padding:10px 14px 10px 10px;border-radius:26px;border:3px solid var(--rand);background:#fff;text-align:left;font-weight:800;line-height:1.2;box-shadow:0 5px 0 var(--rand)}
+.thema:active{transform:translateY(4px);box-shadow:0 1px 0 var(--rand)}.thema svg{flex:none;width:96px;height:96px;border-radius:20px}
+.thema span{min-width:0;overflow-wrap:break-word}.eng .thema{gap:10px;padding:8px}.eng .thema svg{width:84px;height:84px}.sehreng .thema svg{width:64px;height:64px}.sehreng .thema{font-size:21px}
+.frage::before{content:"?";display:inline-grid;place-items:center;width:1.3em;height:1.3em;margin-right:.35em;border-radius:50%;background:var(--rot);color:#fff;line-height:1}
+.stube .knoepfe .k:not(.haupt){padding:6px 10px}
+.eng .wort .hoer{flex:1 1 auto}.sehreng .wort .hoer{flex:0 0 74px}
 /* Der Geschenkschrank */
 .schrank{background:#fbe3c4}.schrank #text{background:#fbe3c4;padding-left:12px;padding-right:12px}
 .schrank h1,.schrank p{text-align:center;margin-inline:auto}.schrank .knoepfe{background:#fbe3c4;box-shadow:0 -10px 12px #fbe3c4}

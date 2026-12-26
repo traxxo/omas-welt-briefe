@@ -6,11 +6,11 @@ const W={
 ru:{titel:'Бабушкин мир',nacht:'Доброй ночи!',morgen:'Доброе утро!',tag:'Добрый день!',abend:'Добрый вечер!',post:o=>`Ласточка принесла тебе письмо! На марке написано: ${o}.`,oeffnen:'Открыть письмо',
  briefe:'Моя полка',neueApp:'Обновить приложение',stube:'Домой',fertigHeute:'Письмо на сегодня прочитано. Завтра Ласточка прилетит снова.',alle:'Ты прочитала все письма! Ласточка полетела за новыми.',
  zurueck:'Назад',weiter:'Дальше',hoeren:'Послушать',halt:'Стоп',stumm:'Голоса нет',geschenk:'Подарок для тебя!',geschenkText:a=>`Теперь на твоей полке: ${a}.`,
- listeT:'Моя полка',listeText:'Нажми на подарок, и его письмо откроется снова.',aufsRegal:'Поставить на полку',wartetHeute:'Здесь будет новый подарок. Он ждёт в письме!',wartetMorgen:'Завтра здесь появится новый подарок.',schild:n=>`${n} подарков!`,bild:'Рисунок',mehrT:'Посмотри и почитай ещё',abholen:'Получить подарок',fertig:'Готово',zuDenBriefen:'К полке',film:'Смотреть видео',filmWeg:'Видео сейчас не открывается. Для него нужен интернет.',ytT:'Видео на YouTube',yt:'Смотреть на YouTube',minuten:n=>`${n} мин.`,linkT:'Хочешь узнать ещё больше?',link:'Читать в Википедии',unesco:'Страница ЮНЕСКО (на английском)',unescoFilm:'Видео на сайте ЮНЕСКО (на английском)',nachweis:'Откуда фото и видео',linkHin:APP?'Откроется интернет. Чтобы вернуться, нажми на телефоне «Назад».':'Откроется другая страница. Чтобы вернуться, закрой её.',foto:'Фото',video:'Видео'},
+ hilfe:'Подсказки',hilfeT:'Телефон простыми словами',hilfeText:'Нажми на вопрос. Спрашивать не стыдно!',alleTipps:'Все подсказки',listeT:'Моя полка',listeText:'Нажми на подарок, и его письмо откроется снова.',aufsRegal:'Поставить на полку',wartetHeute:'Здесь будет новый подарок. Он ждёт в письме!',wartetMorgen:'Завтра здесь появится новый подарок.',schild:n=>`${n} подарков!`,bild:'Рисунок',mehrT:'Посмотри и почитай ещё',abholen:'Получить подарок',fertig:'Готово',zuDenBriefen:'К полке',film:'Смотреть видео',filmWeg:'Видео сейчас не открывается. Для него нужен интернет.',ytT:'Видео на YouTube',yt:'Смотреть на YouTube',minuten:n=>`${n} мин.`,linkT:'Хочешь узнать ещё больше?',link:'Читать в Википедии',unesco:'Страница ЮНЕСКО (на английском)',unescoFilm:'Видео на сайте ЮНЕСКО (на английском)',nachweis:'Откуда фото и видео',linkHin:APP?'Откроется интернет. Чтобы вернуться, нажми на телефоне «Назад».':'Откроется другая страница. Чтобы вернуться, закрой её.',foto:'Фото',video:'Видео'},
 de:{titel:'Omas Welt',nacht:'Gute Nacht!',morgen:'Guten Morgen!',tag:'Guten Tag!',abend:'Guten Abend!',post:o=>`Die Schwalbe hat dir einen Brief gebracht! Auf der Marke steht: ${o}.`,oeffnen:'Brief öffnen',
  briefe:'Mein Regal',neueApp:'App aktualisieren',stube:'Nach Hause',fertigHeute:'Der Brief für heute ist gelesen. Morgen kommt die Schwalbe wieder.',alle:'Du hast alle Briefe gelesen! Die Schwalbe holt gerade neue.',
  zurueck:'Zurück',weiter:'Weiter',hoeren:'Vorlesen',halt:'Stopp',stumm:'Keine Stimme',geschenk:'Ein Geschenk für dich!',geschenkText:a=>`Auf deinem Regal steht jetzt: ${a}.`,
- listeT:'Mein Regal',listeText:'Tippe auf ein Geschenk, dann öffnet sich sein Brief noch einmal.',aufsRegal:'Aufs Regal stellen',wartetHeute:'Hier kommt ein neues Geschenk hin. Es wartet im Brief!',wartetMorgen:'Morgen steht hier ein neues Geschenk.',schild:n=>`${n} Geschenke!`,bild:'Zeichnung',mehrT:'Schau und lies noch mehr',abholen:'Geschenk abholen',fertig:'Fertig',zuDenBriefen:'Zum Regal',film:'Video ansehen',filmWeg:'Das Video lässt sich gerade nicht öffnen. Es braucht Internet.',ytT:'Video auf YouTube',yt:'Auf YouTube ansehen',minuten:n=>`${n} Min., auf Russisch`,linkT:'Möchtest du noch mehr wissen?',link:'In der Wikipedia lesen',unesco:'Seite der UNESCO (auf Englisch)',unescoFilm:'Video bei der UNESCO (auf Englisch)',nachweis:'Bildnachweise',linkHin:APP?'Das Internet öffnet sich. Zum Zurückkehren am Handy auf „Zurück“ tippen.':'Es öffnet sich eine andere Seite. Zum Zurückkehren einfach schließen.',foto:'Foto',video:'Video'}};
+ hilfe:'Tipps',hilfeT:'Das Handy einfach erklärt',hilfeText:'Tippe auf eine Frage. Fragen kostet nichts!',alleTipps:'Alle Tipps',listeT:'Mein Regal',listeText:'Tippe auf ein Geschenk, dann öffnet sich sein Brief noch einmal.',aufsRegal:'Aufs Regal stellen',wartetHeute:'Hier kommt ein neues Geschenk hin. Es wartet im Brief!',wartetMorgen:'Morgen steht hier ein neues Geschenk.',schild:n=>`${n} Geschenke!`,bild:'Zeichnung',mehrT:'Schau und lies noch mehr',abholen:'Geschenk abholen',fertig:'Fertig',zuDenBriefen:'Zum Regal',film:'Video ansehen',filmWeg:'Das Video lässt sich gerade nicht öffnen. Es braucht Internet.',ytT:'Video auf YouTube',yt:'Auf YouTube ansehen',minuten:n=>`${n} Min., auf Russisch`,linkT:'Möchtest du noch mehr wissen?',link:'In der Wikipedia lesen',unesco:'Seite der UNESCO (auf Englisch)',unescoFilm:'Video bei der UNESCO (auf Englisch)',nachweis:'Bildnachweise',linkHin:APP?'Das Internet öffnet sich. Zum Zurückkehren am Handy auf „Zurück“ tippen.':'Es öffnet sich eine andere Seite. Zum Zurückkehren einfach schließen.',foto:'Foto',video:'Video'}};
 
 /* Speicher: wie viele Briefe gelesen sind und an welchem Tag der letzte dran war */
 const KEY=PROBE?'omas-welt-probe':'omas-welt';let S={gelesen:0,letzter:''},versatz=0;
@@ -71,13 +71,14 @@ const knopf=(text,tat,haupt,art='')=>({text,tat,haupt,art});
 function zeig(){
  still();const t=W[L];document.documentElement.lang=L;document.title=t.titel;
  let bild='',label=t.bild,inhalt='',k=[],b;
- const sorte={liste:'liste schrank',mehr:'liste mehr'}[ort]||ort;
+ const sorte={liste:'liste schrank',mehr:'liste mehr',hilfe:'liste hilfe',wort:'lesen wort'}[ort]||ort;
  if(ort==='stube'){const da=briefDa(),h=stunde();
   const gruss=h<5?t.nacht:h<11?t.morgen:h<18?t.tag:h<23?t.abend:t.nacht;
   bild=svg('0 0 800 640',stube(S.gelesen,{brief:da,...draussenJetzt()}),label);
   inhalt=`<h1 tabindex="-1">${gruss}</h1><p>${da?t.post(BRIEFE[S.gelesen].ort[L]):S.gelesen>=BRIEFE.length?t.alle:t.fertigHeute}</p>`;
   if(da)k.push(knopf(t.oeffnen,()=>{umschlag();geh('lesen',{nr:S.gelesen,seite:0,nochmal:false})},1,'lockt'));
   if(S.gelesen)k.push(knopf(t.briefe,()=>geh('liste')));
+  k.push(knopf(t.hilfe,()=>geh('hilfe'),0,'frage'));
   if(APP&&APP.neuDa&&APP.neuDa())k.push(knopf(t.neueApp,()=>APP.einbauen()))}
  else if(ort==='liste'){
   const fach=i=>{const b=BRIEFE[i],frisch=i===neu;return`<button class="fach${frisch?' frisch':''}" data-b="${i}">${nische(ANDENKEN[b.id],i,frisch?'plopp':'')}<span class="name">${b.andenken[L]}</span></button>`+(i%10===0&&i?`<div class="schild">${t.schild(i)}</div>`:'')};
@@ -85,6 +86,13 @@ function zeig(){
   const voll=S.gelesen&&S.gelesen%10===0?`<div class="schild">${t.schild(S.gelesen)}</div>`:'';
   inhalt=`<h1 tabindex="-1">${t.listeT}</h1><p>${t.listeText}</p><div class="moebel">${schrankdach()}<div class="korpus">${kette}<div class="faecher">${wartet}${voll}${Array.from({length:S.gelesen},(_,i)=>fach(S.gelesen-1-i)).join('')}</div></div><div class="sockel"></div></div>`;
   k.push(knopf(t.stube,()=>{neu=null;geh('stube')},1))}
+ else if(ort==='hilfe'){
+  inhalt=`<h1 tabindex="-1">${t.hilfeT}</h1><p>${t.hilfeText}</p>`+HILFE.map((x,i)=>`<button class="thema" data-w="${i}"><svg viewBox="-92 -162 184 172" aria-hidden="true" style="background:${NISCHE[i%6]}">${kontur(x.bild)}</svg><span>${x[L][0].replace('Wi-Fi','<b style="white-space:nowrap;font-weight:inherit">Wi-Fi</b>')}</span></button>`).join('');
+  k.push(knopf(t.stube,()=>geh('stube'),1))}
+ else if(ort==='wort'){const[h,p]=HILFE[nr][L];bild=svg('0 0 800 500',hilfeBild(nr),h);
+  inhalt=`<h1 tabindex="-1">${h}</h1><p>${p}</p>`;
+  if(kannSprechen)k.push(knopf(t.hoeren,e=>vorlesen(e.currentTarget,h+' '+p),0,'hoer'));
+  k.push(knopf(t.alleTipps,()=>geh('hilfe',{zur:1}),1))}
  else if(ort==='lesen'){b=BRIEFE[nr];const[box,tx]=b.seiten[seite],[h,p]=tx[L];
   bild=svg(box,SZENE[b.id](),h,seite?'YMid':'YMax');
   inhalt=`<div class="inhalt"><div class="marke" aria-hidden="true"><svg viewBox="-46 -84 92 92">${ANDENKEN[b.id]}</svg></div><h1 tabindex="-1">${h}</h1><p>${p}</p></div><div class="punkte" aria-hidden="true">${[0,1,2].map(i=>`<i class="${i<=seite?'an':''}"></i>`).join('')}</div>`;
@@ -105,6 +113,7 @@ function zeig(){
  $('#text').innerHTML=inhalt+`<div class="knoepfe">${k.map((x,i)=>`<button class="k${x.haupt?' haupt':''}${x.art?' '+x.art:''}" data-k="${i}" aria-label="${x.text}">${x.text}</button>`).join('')}</div>`;
  document.querySelectorAll('[data-k]').forEach(e=>e.onclick=k[e.dataset.k].tat);
  document.querySelectorAll('[data-b]').forEach(e=>e.onclick=()=>{huepf(e.querySelector('svg'),'stern');spaeter(()=>{if(ort==='liste'){neu=null;geh('lesen',{nr:+e.dataset.b,seite:0,nochmal:true})}})});
+ document.querySelectorAll('[data-w]').forEach(e=>e.onclick=()=>geh('wort',{nr:+e.dataset.w}));
  document.querySelectorAll('[data-h]').forEach(e=>e.onclick=()=>{const andere=spricht&&e.textContent!==t.halt;if(andere){still();document.querySelectorAll('[data-h]').forEach(x=>schrift(x,t.hoeren))}vorlesen(e,MEHR[BRIEFE[nr].id][L][e.dataset.h].join('. '))});
  const film=$('[data-film]');if(film)film.onclick=()=>{still();document.querySelectorAll('[data-h]').forEach(x=>schrift(x,t.hoeren));const v=document.createElement('video');Object.assign(v,{src:`medien/${BRIEFE[nr].id}.mp4`,poster:`medien/${BRIEFE[nr].id}.jpg`,controls:true,playsInline:true,autoplay:true});
   v.onerror=()=>{const p=document.createElement('p');p.className='hinweis';p.textContent=t.filmWeg;v.replaceWith(p)};film.replaceWith(v)};
@@ -116,8 +125,8 @@ let gestartet=false;
 
 if(PROBE){const p=$('#probe');p.hidden=P.has('ohne');p.innerHTML='Probe <button data-p="s">Русский / Deutsch</button><button data-p="z">Zeichenstil</button><button data-p="t">nächster Tag</button><button data-p="n">von vorn</button>';
  p.onclick=e=>{const a=e.target.dataset.p;if(!a)return;if(a==='s')L=L==='ru'?'de':'ru';else if(a==='z')stil=STILE[(STILE.indexOf(stil)+1)%3];else{if(a==='t')versatz++;else S={gelesen:0,letzter:''};neu=null;ort='stube';sichern()}zeig()};
- const m=location.hash.match(/^#(liste|geschenk|lesen|mehr)([0-2])?$/);
- if(m){ort=m[1];nr=ort==='geschenk'?Math.max(0,S.gelesen-1):Math.min(S.gelesen,BRIEFE.length-1);seite=+(m[2]||0);if(P.has('neu'))neu=S.gelesen-1}}
+ const m=location.hash.match(/^#(liste|geschenk|lesen|mehr|hilfe|wort)([0-9])?$/);
+ if(m){ort=m[1];nr=ort==='geschenk'?Math.max(0,S.gelesen-1):Math.min(S.gelesen,BRIEFE.length-1);seite=+(m[2]||0);if(ort==='wort')nr=seite;if(P.has('neu'))neu=S.gelesen-1}}
 /* Bleibt die App über Nacht offen, wartet morgens trotzdem der neue Brief */
 document.addEventListener('visibilitychange',()=>{if(document.hidden)still();else if(ort==='stube'){neu=null;zeig()}});
 zeig();gestartet=true;if(APP&&APP.bereit)APP.bereit();
