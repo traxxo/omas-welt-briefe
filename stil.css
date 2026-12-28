@@ -62,11 +62,23 @@ a.yt{gap:10px;padding:20px 16px;background:var(--rot);color:#fff;font-size:27px;
 .einflug{animation:einflug 1.8s cubic-bezier(.2,.8,.3,1) both}@keyframes einflug{from{transform:translate(330px,-240px) rotate(-14deg)}70%{transform:translate(0,12px) rotate(3deg)}}
 .vor #text>*,.vor #bild svg{animation:vor .5s ease-out both}.zur #text>*,.zur #bild svg{animation:zur .5s ease-out both}
 @keyframes vor{from{transform:translateX(60px);opacity:0}}@keyframes zur{from{transform:translateX(-60px);opacity:0}}
-#umschlag{position:fixed;inset:0;z-index:5;display:grid;place-items:center;background:#fbe3c4;animation:weg .4s 1.7s both;pointer-events:none}
-#umschlag svg{width:min(78vw,560px);overflow:visible}
+/* Umschlag: 0 s Anflug, 1.25 s Siegel, 1.55 s Klappe, 1.9 s Brief steigt, 2.85 s Brief wächst, 3.5 s Seite steht da */
+#umschlag{position:fixed;inset:0;z-index:5;display:grid;place-items:center;overflow:hidden;animation:weg .4s 3.45s both}
+#umschlag>svg{width:min(74vw,60vh,520px);overflow:visible;margin-top:12vh}
 @keyframes weg{to{opacity:0}}
-.klappe{transform-origin:200px 60px;animation:klappe .7s .35s ease-in both}@keyframes klappe{to{transform:scaleY(-1)}}
-.blatt{animation:blatt .7s 1s ease-out both}@keyframes blatt{from{transform:translateY(0)}to{transform:translateY(-120px)}}
+.wolkenzug{animation:wolkenzug 4s linear both}@keyframes wolkenzug{from{transform:translateX(-60px)}to{transform:translateX(90px)}}
+.anflug{animation:anflug .95s cubic-bezier(.25,.75,.4,1) both}@keyframes anflug{from{transform:translate(620px,-420px) rotate(16deg)}70%{transform:translate(-14px,-34px) rotate(-5deg)}}
+.landet{transform-origin:200px 300px;animation:landet .5s .85s ease-out both}@keyframes landet{25%{transform:scale(1.07,.88)}55%{transform:translateY(-14px) scale(.97,1.05)}80%{transform:scale(1.02,.97)}}
+.traegt{animation:traegt .9s .95s cubic-bezier(.5,-.3,.7,.6) both}@keyframes traegt{to{transform:translate(-560px,-620px) rotate(14deg)}}
+.siegel{transform-origin:200px 180px;animation:siegel .65s 1.2s ease-in both}@keyframes siegel{20%{transform:scale(1.22)}38%{transform:scale(.94)}56%{transform:scale(1.3);opacity:1}to{transform:translate(70px,190px) scale(.5) rotate(70deg);opacity:0}}
+.aussen{transform-origin:200px 62px;animation:aussen .2s 1.55s ease-in both}@keyframes aussen{to{transform:scaleY(0)}}
+.innen{transform-origin:200px 62px;animation:innen .45s 1.75s cubic-bezier(.3,1.7,.5,1) both}@keyframes innen{from{transform:scaleY(0)}}
+.blatt{transform-origin:200px 180px;animation:blatt .85s 1.9s cubic-bezier(.3,1.35,.5,1) both}@keyframes blatt{to{transform:translateY(-176px) rotate(-2deg)}}
+.faelltweg{animation:faelltweg .6s 2.8s cubic-bezier(.5,-.35,.8,.6) both}@keyframes faelltweg{to{transform:translateY(900px)}}
+.waechst{transform-origin:200px 4px;animation:waechst .7s 2.85s cubic-bezier(.6,0,.4,1) both}@keyframes waechst{to{transform:translateY(120px) scale(9)}}
+.schriftzug{animation:weg .25s 2.95s both}
+.stiebt{opacity:0;animation:stiebt 1.5s cubic-bezier(.15,.7,.4,1) both}@keyframes stiebt{from{opacity:0;transform:none}12%{opacity:1}65%{opacity:1;transform:translate(var(--x),var(--y)) rotate(var(--d))}to{opacity:0;transform:translate(var(--x),calc(var(--y) + 60px)) rotate(var(--d))}}
+.postkommt .vor #text>*,.postkommt .vor #bild svg{animation-delay:3.4s}
 .wippt,.wiegt,.plopp,.ohr,.blinzelt,.flattert{transform-box:fill-box;transform-origin:50% 100%}
 .wippt{animation:wippt 3.4s ease-in-out infinite}@keyframes wippt{50%{transform:translateY(-6px) rotate(1.5deg)}}
 .wiegt{animation:wiegt 4.5s ease-in-out infinite}@keyframes wiegt{0%,100%{transform:rotate(-2.5deg)}50%{transform:rotate(2.5deg)}}

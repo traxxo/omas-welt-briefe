@@ -1,5 +1,5 @@
 /* Alles liegt nach dem ersten Besuch auf dem Gerät. Bei jeder Änderung VERSION erhöhen. */
-const VERSION='omas-welt-9',BILDER='omas-bilder';
+const VERSION='omas-welt-10',BILDER='omas-bilder';
 importScripts('briefe.js','medien.js','youtube.js');
 /* Ohne diese Dateien läuft die App nicht. Fotos kommen danach einzeln, damit ein Abbruch bei schlechtem Netz nichts kaputt macht. Videos laufen nur mit Internet. */
 const DATEIEN=['./','index.html','stil.css','briefe.js','mehr.js','medien.js','youtube.js','bilder.js','bilder2.js','bilder3.js','welt.js','hilfe.js','app.js','nachweise.html','manifest.webmanifest','icon-192.png','icon-512.png','schrift/nunito-cyrillic.woff2','schrift/nunito-latin.woff2'];

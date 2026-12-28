@@ -44,10 +44,22 @@ function vorlesen(knopf,text){
 let richtung='',ort='stube',nr=0,seite=0,neu=null,nochmal=false;
 const $=q=>document.querySelector(q),ruhig=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const STILE=['trick','papier','flach'];let stil=STILE.includes(P.get('stil'))?P.get('stil'):'trick';
-/* Umschlag geht auf, danach steht der Brief da */
-function umschlag(){if(ruhig)return;const d=document.createElement('div');d.id='umschlag';d.setAttribute('aria-hidden','true');
- d.innerHTML=`<svg viewBox="0 0 400 300"><rect y="60" width="400" height="240" rx="18" fill="#f3d6a8"/><g class="blatt"><rect x="28" y="72" width="344" height="210" rx="10" fill="#fffdf6"/>${herz(200,170,4,'#f0788a')}${ges(200,158,1.3)}</g><path d="M0 78V282q0 18 18 18H382q18 0 18-18V78L200 214Z" fill="#fff3dc"/><path class="klappe" d="M8 60H392L200 206Z" fill="#fbe6c4"/></svg>`;
- document.body.append(d);setTimeout(()=>d.remove(),2150)}
+/* Die Schwalbe bringt den Umschlag, das Siegel springt ab, der Brief steigt heraus und wächst zur Seite. Antippen überspringt. */
+function umschlag(id){if(ruhig)return;const d=document.createElement('div'),wurzel=document.documentElement,[o,u]=himmel(stunde());d.id='umschlag';d.setAttribute('aria-hidden','true');
+ d.style.background=`linear-gradient(${o},${u})`;
+ d.innerHTML=`<svg viewBox="0 0 400 300">${[[-150,-120,1.3],[330,-190,1],[-60,400,1.1],[430,350,1.4]].map(([x,y,w],i)=>`<g class="wolkenzug" style="animation-delay:${-i*.4}s">${wolke(x,y,w)}</g>`).join('')}
+<g class="anflug"><g class="landet">
+<g class="faelltweg"><path d="M18 60H382q18 0 18 18V282q0 18-18 18H18q-18 0-18-18V78q0-18 18-18Z" fill="#e58f86"/><g class="innen"><path d="M6 64H394L214-74q-14-10-28 0Z" fill="#f7b3a8"/>${[[200,-36],[160,2],[240,2],[110,40],[200,36],[290,40]].map(([x,y])=>herz(x,y,.8,'#fff3dc')).join('')}</g></g>
+<g class="waechst"><g class="blatt"><rect x="30" y="74" width="340" height="212" rx="12" fill="#fffaf0"/><g class="schriftzug"><path d="M58 112H214M58 142H234M58 172H196" stroke="#ecc6a8" stroke-width="9" stroke-linecap="round" fill="none"/><g transform="rotate(5 300 142)"><rect x="252" y="92" width="96" height="104" rx="6" fill="#d9eef2" stroke="#ecc6a8" stroke-width="5" stroke-dasharray="1 9" stroke-linecap="round"/>${g(300,184,.95,ANDENKEN[id])}</g></g></g></g>
+<g class="faelltweg vorne"><path d="M0 78V282q0 18 18 18H382q18 0 18-18V78L214 204q-14 9-28 0Z" fill="#fff3dc"/><path d="M6 294 150 180M394 294 250 180" stroke="#ecc6a8" stroke-width="4" stroke-linecap="round" fill="none"/></g>
+<g class="aussen"><path d="M0 78Q0 60 18 60H382Q400 60 400 78L214 214q-14 10-28 0Z" fill="#fbe0b8"/></g>
+<g class="siegel">${herz(200,196,3.1,'#e8596b')}${ges(200,184,1.1)}</g></g>
+<g class="traegt">${g(214,66,1.9,schwalbe(0),'wippt')}</g></g>
+${viele(12,i=>{const w=(i-5.5)*.24;return`<g class="stiebt" style="--x:${Math.round(Math.sin(w)*(210+i%3*40))}px;--y:${Math.round(-Math.cos(w)*(170+i*47%110))}px;--d:${(i*67)%80-40}deg;animation-delay:${1.75+(i*5%4)*.06}s">${i%3?herz(200,90,1.1,['#f0788a','#ff9db0','#ffd257'][i%3]):`<path d="${STERN}" transform="translate(200 90) scale(1.5)" fill="#ffd257"/>`}</g>`})}</svg>`;
+ const weg=()=>{d.remove();wurzel.classList.remove('postkommt')},da=Date.now();
+ /* Ein versehentlicher Doppeltipp soll nichts überspringen */
+ d.onclick=()=>{if(Date.now()-da>700)weg()};
+ wurzel.classList.add('postkommt');document.body.append(d);setTimeout(weg,3900)}
 function geh(o,opt={}){
  if(ort==='stube'&&o!=='stube')try{history.pushState(1,'')}catch{}
  ort=o;if('nr'in opt)nr=opt.nr;if('seite'in opt)seite=opt.seite;if('nochmal'in opt)nochmal=opt.nochmal;richtung=opt.zur?'zur':'vor';zeig();richtung=''}
@@ -76,7 +88,7 @@ function zeig(){
   const gruss=h<5?t.nacht:h<11?t.morgen:h<18?t.tag:h<23?t.abend:t.nacht;
   bild=svg('0 0 800 640',stube(S.gelesen,{brief:da,...draussenJetzt()}),label);
   inhalt=`<h1 tabindex="-1">${gruss}</h1><p>${da?t.post(BRIEFE[S.gelesen].ort[L]):S.gelesen>=BRIEFE.length?t.alle:t.fertigHeute}</p>`;
-  if(da)k.push(knopf(t.oeffnen,()=>{umschlag();geh('lesen',{nr:S.gelesen,seite:0,nochmal:false})},1,'lockt'));
+  if(da)k.push(knopf(t.oeffnen,()=>{umschlag(BRIEFE[S.gelesen].id);geh('lesen',{nr:S.gelesen,seite:0,nochmal:false})},1,'lockt'));
   if(S.gelesen)k.push(knopf(t.briefe,()=>geh('liste')));
   k.push(knopf(t.hilfe,()=>geh('hilfe'),0,'frage'));
   if(APP&&APP.neuDa&&APP.neuDa())k.push(knopf(t.neueApp,()=>APP.einbauen()))}
