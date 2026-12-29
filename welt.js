@@ -18,8 +18,9 @@ const draussen=jz=>jz==='sommer'?`<g class="flattert"><path d="M452 196q-16-18-2
 
 function stube(gelesen,{brief,stunde=12,monat=0,tag=1}={}){
  const [o,u,z]=himmel(stunde),jz=jahreszeit(monat),fest=monat===11&&tag>=15||monat===0&&tag<=14;
- /* Auf dem Brett stehen nur die neuesten Geschenke, dafür groß. Alle zusammen wohnen im Schrank (Liste). */
- const mitPaket=gelesen<BRIEFE.length,wie=mitPaket?3:4,da=BRIEFE.slice(Math.max(0,gelesen-wie),gelesen),plaetze=[...da.map(b=>ANDENKEN[b.id]),...(mitPaket?[0]:[])],x0=400-(plaetze.length-1)*56;
+ /* Im Schrank stehen die neuesten sieben Geschenke, bis drei in einer Reihe, danach in zwei. Alle zusammen zeigt die Liste, die Zahl steht auf der Schublade. */
+ const mitPaket=gelesen<BRIEFE.length,wie=mitPaket?7:8,da=BRIEFE.slice(Math.max(0,gelesen-wie),gelesen),plaetze=[...da.map(b=>ANDENKEN[b.id]),...(mitPaket?[0]:[])],n=plaetze.length,oben=n>4?n>>1:0,
+  platz=i=>{const r=oben&&i<oben,m=r?oben:n-oben,k=r?i:i-oben;return[400+(k-(m-1)/2)*(oben?106:112),r?476:570]},gr=oben?.78:1.12;
  return `<defs><linearGradient id="hi" x2="0" y2="1"><stop stop-color="${o}"/><stop offset="1" stop-color="${u}"/></linearGradient><clipPath id="fe"><rect x="250" y="76" width="300" height="232" rx="14"/></clipPath></defs>
 
 <path d="M160 2Q280 36 400 16T640 2" stroke="#c98a5b" stroke-width="4" fill="none"/>${[['#f0788a',200,16],['#f7c948',262,25],['#7cc4d4',324,26],['#a9cf88',476,16],['#f79db1',538,12],['#a98be0',600,11]].map(([f,x,y])=>`<path d="M${x-15} ${y-6}h30L${x} ${y+22}z" fill="${f}"/>`).join('')}
@@ -30,16 +31,19 @@ function stube(gelesen,{brief,stunde=12,monat=0,tag=1}={}){
 ${tipp(g(268,322,1.08,`<g class="${brief?'staunt':'atmet'}">`+katze()+(fest?`<g transform="translate(0 -88) rotate(-6)"><path d="M-24 4Q-10-42 26-26 14-20 22 4z" fill="#d8474a"/><rect x="-28" y="0" width="54" height="13" rx="6.5" fill="#fff"/><circle cx="27" cy="-25" r="8" fill="#fff"/></g>`:'')+'</g>'))}
 ${tipp(`<g transform="translate(362 320)"><path d="M-19-28h38l-5 28h-28z" fill="#e88b7a"/>${ges(0,-13,.55)}</g>${blume(['margerite','#fff'],362,296,30,.8,'wiegt')}`)}
 ${brief?`<g class="post einflug">${g(500,318,1.2,schwalbe(1),'wippt')}</g>`:tipp(g(492,318,1.08,schwalbe(0),'wippt'))}
-<g class="regal"><rect x="176" y="380" width="448" height="190" rx="22" fill="#e9b98a"/><rect x="190" y="394" width="420" height="160" rx="14" fill="#fff1d6"/>${lichter(192,608,396,4,17,7)}
-${plaetze.map((p,i)=>{const x=x0+i*112;return p?g(x,548,1.12,p,'atmet'):g(x,548,.92,paket(),brief?'wackelt':'atmet')}).join('')}
-<rect x="166" y="546" width="468" height="22" rx="9" fill="#c98a5b"/><path d="M212 568q0 20 20 20M588 568q0 20-20 20" stroke="#a8703f" stroke-width="8" fill="none"/></g>`}
+<g class="regal"><path d="M196 606h26l-5 20h-14zM578 606h26l-7 20h-14z" fill="#a8703f"/>
+<path d="M182 388 126 402V588L182 598z" fill="#d99a66"/><path d="M172 404 138 412V578L172 584z" fill="#dff2f5"/><path d="M618 388 674 402V588L618 598z" fill="#d99a66"/><path d="M628 404 662 412V578L628 584z" fill="#dff2f5"/><path d="M164 424 146 446M654 424 636 446" stroke="#fff" stroke-width="6" stroke-linecap="round"/><circle cx="132" cy="496" r="5" fill="#ffd257"/><circle cx="668" cy="496" r="5" fill="#ffd257"/>
+<rect x="180" y="378" width="440" height="230" rx="10" fill="#d99a66"/><rect x="194" y="390" width="412" height="182" rx="8" fill="#fff1d6"/>${oben?'<rect x="194" y="474" width="412" height="11" fill="#c98a5b"/>':''}${lichter(196,604,391,4,oben?9:16,oben?5:7)}
+${plaetze.map((p,i)=>{const[x,y]=platz(i);return p?g(x,y,gr,p,'atmet'):g(x,y,gr*.84,paket(),brief?'wackelt':'atmet')}).join('')}
+<path d="M168 384q0-16 18-16h112q102-26 204 0h112q18 0 18 16z" fill="#c98a5b"/>${herz(400,372,.75)}
+<rect x="190" y="570" width="420" height="34" rx="7" fill="#c98a5b"/>${gelesen?`<rect x="352" y="574" width="96" height="26" rx="13" fill="#fff6dc"/>${herz(378,590,.62)}<text x="408" y="595" text-anchor="middle" font-size="23" font-weight="900" fill="#43302a">${gelesen}</text>`:'<circle cx="400" cy="587" r="7" fill="#ffd257"/>'}</g>`}
 
 /* Obendrauf auf dem Schrank */
 const schrankdach=()=>`<svg class="dach" viewBox="0 0 400 150" aria-hidden="true">${kontur(`${tipp(g(92,132,1.05,katze()))}${tipp(`<g transform="translate(196 132)"><path d="M-19-28h38l-5 28h-28z" fill="#6db3bf"/>${ges(0,-13,.55)}</g>${blume(['tulpe','#f0788a'],196,108,30,.95,'wiegt')}`)}${tipp(g(292,132,.98,schwalbe(0),'wippt'))}<path d="M6 150v-8q0-12 12-12h364q12 0 12 12v8z" fill="#c98a5b"/>`)}</svg>`;
 const kette=`<svg class="kette" viewBox="0 0 400 40" aria-hidden="true">${lichter(4,396,3,4,15,6)}</svg>`;
 /* Eine Nische mit Geschenk. Farben wechseln, damit jede anders aussieht */
 const NISCHE=['#bfe3ea','#ffd3da','#ffe59b','#cfe8b5','#dccdf5','#ffd0a8'];
-const nische=(inner,i,k='')=>`<span class="nische" style="background-color:${NISCHE[i%6]}"><svg viewBox="${k==='wackelt'?'-70 -124 140 130':'-60 -98 120 106'}" aria-hidden="true">${kontur(`<circle cy="-42" r="50" fill="#fff" opacity=".55"/><g class="${k||'atmet'}" style="animation-delay:${k==='plopp'?.75:-(i%5)*.7}s">${inner}</g>${k==='plopp'?funkeln(0,2):`<path transform="translate(${i%2?44:-44} -78) scale(.8)" d="${STERN}" fill="#fff" stroke="#f3b13d" stroke-width="1.5"/>`}`)}</svg></span>`;
+const nische=(inner,i,k='')=>`<span class="nische" style="background-color:${NISCHE[i%6]}"><svg viewBox="${k==='wackelt'?'-70 -124 140 130':'-60 -98 120 106'}" aria-hidden="true">${kontur(`<circle cy="-42" r="50" fill="#fff" opacity=".55"/><g class="${k||'atmet'}" style="animation-delay:${k==='plopp'?1.25:-(i%5)*.7}s">${inner}</g>${k==='plopp'?funkeln(0,2):`<path transform="translate(${i%2?44:-44} -78) scale(.8)" d="${STERN}" fill="#fff" stroke="#f3b13d" stroke-width="1.5"/>`}`)}</svg></span>`;
 
 /* Auspacken: Paket wackelt, Deckel fliegt, Geschenk springt heraus */
 const auspacken=id=>`<rect width="800" height="640" fill="#ffd98f"/><g transform="translate(400 300)"><g class="strahltauf"><g class="strahlen">${viele(12,i=>`<path d="M0 0-70-620H70Z" fill="#ffe9b8" stroke="none" transform="rotate(${i*30})"/>`)}</g><circle r="190" fill="#fff6dc" stroke="none"/></g><circle class="welle" r="150" stroke="#fff" stroke-width="26" fill="none"/></g>

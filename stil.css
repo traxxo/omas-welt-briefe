@@ -136,7 +136,7 @@ a.yt{gap:10px;padding:20px 16px;background:var(--rot);color:#fff;font-size:27px;
 /* Der Geschenkschrank */
 .schrank{background:#fbe3c4}.schrank #text{background:#fbe3c4;padding-left:12px;padding-right:12px}
 .schrank h1,.schrank p{text-align:center;margin-inline:auto}.schrank .knoepfe{background:#fbe3c4;box-shadow:0 -10px 12px #fbe3c4}
-.moebel{width:100%;max-width:760px;margin:0 auto 10px}
+.moebel{isolation:isolate;width:100%;max-width:760px;margin:0 auto 10px}
 .dach{display:block;width:min(100%,460px);margin:0 auto -4px;overflow:visible}
 .korpus{position:relative;padding:16px 12px 18px;border:3px solid #5b3a2e;border-radius:20px 20px 0 0;background:repeating-linear-gradient(92deg,#d99a66 0 22px,#d39360 22px 25px,#dc9f6c 25px 60px)}
 .kette{display:block;position:absolute;z-index:1;inset:2px 6px auto;width:calc(100% - 12px);pointer-events:none}
@@ -149,8 +149,13 @@ a.yt{gap:10px;padding:20px 16px;background:var(--rot);color:#fff;font-size:27px;
 button.fach:active{transform:translateY(4px) scale(.95);transition-duration:.08s}
 .breit{grid-column:1/-1}.breit .nische svg{height:180px}.breit .nische{padding-top:22px}
 .frisch .nische{box-shadow:0 0 0 6px #ffd257,0 0 34px 12px #fff3a8}.frisch .name{background:#ffd257}
+/* Die Schranktüren schwingen auf */
+.tueren{display:none}.vor .tueren{display:block;position:absolute;inset:0;z-index:3;pointer-events:none;max-height:120vh}
+.tueren i{position:absolute;top:0;bottom:0;left:0;width:50%;border:3px solid #5b3a2e;border-radius:17px 0 0 0;background:radial-gradient(circle at calc(100% - 20px) min(50%,30vh),#ffd257 0 9px,#5b3a2e 9.5px 12px,#0000 12.5px),linear-gradient(#e0a672,#e0a672) 50%/calc(100% - 60px) calc(100% - 60px) no-repeat,#cf8f5c;transform-origin:0 50%;animation:tuer .95s .3s cubic-bezier(.5,0,.3,1) both}
+.tueren i+i{left:50%;border-radius:0 17px 0 0;background:radial-gradient(circle at 20px min(50%,30vh),#ffd257 0 9px,#5b3a2e 9.5px 12px,#0000 12.5px),linear-gradient(#e0a672,#e0a672) 50%/calc(100% - 60px) calc(100% - 60px) no-repeat,#cf8f5c;transform-origin:100% 50%;animation-name:tuer2}
+@keyframes tuer{from{transform:perspective(1100px)}99%{visibility:visible}to{transform:perspective(1100px) rotateY(-96deg);visibility:hidden}}@keyframes tuer2{from{transform:perspective(1100px)}99%{visibility:visible}to{transform:perspective(1100px) rotateY(96deg);visibility:hidden}}
 /* Beim Öffnen des Schranks erscheinen die ersten Fächer nacheinander */
-.vor .faecher>:nth-child(-n+8){animation:fachauf .6s calc(.15s + var(--f,0)*75ms) cubic-bezier(.3,1.6,.5,1) backwards}@keyframes fachauf{from{transform:translateY(34px) scale(.8);opacity:0}}
+.vor .faecher>:nth-child(-n+8){animation:fachauf .6s calc(.6s + var(--f,0)*75ms) cubic-bezier(.3,1.6,.5,1) backwards}@keyframes fachauf{from{transform:translateY(34px) scale(.8);opacity:0}}
 .faecher>:nth-child(2){--f:1}.faecher>:nth-child(3){--f:2}.faecher>:nth-child(4){--f:3}.faecher>:nth-child(5){--f:4}.faecher>:nth-child(6){--f:5}.faecher>:nth-child(7){--f:6}.faecher>:nth-child(8){--f:7}
 .vor .faecher>.schild{animation:fachauf .6s .3s cubic-bezier(.3,1.6,.5,1) backwards,glanz 5s linear infinite}
 .schild{grid-column:1/-1;justify-self:center;padding:10px 30px;border:3px solid #8d5a12;border-radius:40px;background:linear-gradient(100deg,#ffd257 40%,#fff6c9 50%,#ffd257 60%) 0/300% 100%;font-weight:900;font-size:25px;animation:glanz 5s linear infinite}@keyframes glanz{from{background-position:150% 0}to{background-position:-150% 0}}
