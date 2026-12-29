@@ -16,7 +16,8 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
 :focus-visible{outline:5px solid #2f6fb0;outline-offset:3px}
 .knoepfe{display:flex;flex-wrap:wrap;gap:14px 12px;position:sticky;bottom:-1px;z-index:2;background:var(--papier);padding:6px 0 calc(18px + env(safe-area-inset-bottom));box-shadow:0 -10px 12px var(--papier)}
 .k{flex:1 1 auto;min-height:74px;padding:8px 22px;border-radius:26px;border:3px solid var(--rot);background:#fff;color:var(--rot);font-weight:800;font-size:25px;box-shadow:0 5px 0 #eec3b4}
-.k:active{transform:translateY(4px);box-shadow:0 1px 0 #eec3b4}
+.k,button.fach{transition:transform .4s cubic-bezier(.3,2.2,.5,1)}
+.k:active{transform:translateY(4px) scale(.965,.93);transition-duration:.08s;box-shadow:0 1px 0 #eec3b4}
 .haupt{flex:1 1 100%;background:var(--rot);color:#fff;font-size:28px;box-shadow:0 5px 0 #84262b}
 .haupt:active{box-shadow:0 1px 0 #84262b}
 /* Briefmarke */
@@ -59,9 +60,21 @@ a.yt{gap:10px;padding:20px 16px;background:var(--rot);color:#fff;font-size:27px;
 .mehr .knoepfe{flex-wrap:nowrap}
 .mehr .knoepfe .haupt{flex:3 1 auto}.mehr .knoepfe .k{padding:6px 16px}
 /* Bewegung */
-.einflug{animation:einflug 1.8s cubic-bezier(.2,.8,.3,1) both}@keyframes einflug{from{transform:translate(330px,-240px) rotate(-14deg)}70%{transform:translate(0,12px) rotate(3deg)}}
-.vor #text>*,.vor #bild svg{animation:vor .5s ease-out both}.zur #text>*,.zur #bild svg{animation:zur .5s ease-out both}
-@keyframes vor{from{transform:translateX(60px);opacity:0}}@keyframes zur{from{transform:translateX(-60px);opacity:0}}
+/* --start: so lange wartet die Seite, bis der Umschlag fertig ist */
+#app{--start:0s}.postkommt #app{--start:3.35s}
+/* Die Schwalbe fliegt einen Bogen, bremst und federt beim Landen. Die Katze hüpft vor Freude. */
+.einflug,.staunt{transform-box:fill-box;transform-origin:50% 100%}
+.einflug{animation:einflug 1.9s both}@keyframes einflug{0%{transform:translate(380px,-120px) rotate(-22deg) scale(.6);animation-timing-function:cubic-bezier(.3,.3,.5,1)}38%{transform:translate(40px,-215px) rotate(-12deg) scale(.85);animation-timing-function:cubic-bezier(.5,0,.6,1)}66%{transform:translate(-22px,-46px) rotate(13deg);animation-timing-function:ease-in}78%{transform:scale(1.12,.84);animation-timing-function:ease-out}88%{transform:translateY(-16px) scale(.96,1.05);animation-timing-function:ease-in}95%{transform:scale(1.03,.96)}100%{transform:none}}
+.staunt{animation:staunt .9s 1.45s ease-out,atmet 3.6s 2.4s ease-in-out infinite}@keyframes staunt{18%{transform:scale(1.1,.86)}45%{transform:translateY(-30px) scale(.94,1.1) rotate(4deg)}70%{transform:scale(1.08,.9)}85%{transform:translateY(-5px)}}
+/* Seitenwechsel: Text federt Zeile für Zeile herein, das Bild zoomt heran */
+.vor #text>*,.zur #text>*{animation:vor .65s calc(var(--start) + var(--n,0)*70ms) cubic-bezier(.25,1.45,.45,1) backwards}
+.zur #text>*{animation-name:zur}
+#text>:nth-child(2){--n:1}#text>:nth-child(3){--n:2}#text>:nth-child(4){--n:3}#text>:nth-child(n+5){--n:4}
+@keyframes vor{from{transform:translateX(46px) scale(.96);opacity:0}}@keyframes zur{from{transform:translateX(-46px) scale(.96);opacity:0}}
+.vor #bild svg,.zur #bild svg{animation:heran .9s var(--start) cubic-bezier(.2,.9,.25,1) backwards}@keyframes heran{from{transform:scale(1.22) rotate(1.5deg);opacity:0}}
+.fahrt #bild svg{animation:none!important;overflow:visible}
+.stempelt{animation:stempelt .5s calc(var(--start) + .45s) cubic-bezier(.4,0,.6,1) backwards}@keyframes stempelt{from{transform:rotate(-24deg) scale(2.6);opacity:0}55%{transform:rotate(7deg) scale(.86);opacity:1}78%{transform:rotate(3deg) scale(1.08)}}
+.jetzt{animation:jetzt .6s calc(var(--start) + .3s) cubic-bezier(.3,1.9,.5,1) backwards}@keyframes jetzt{from{transform:scale(0)}}
 /* Umschlag: 0 s Anflug, 1.25 s Siegel, 1.55 s Klappe, 1.9 s Brief steigt, 2.85 s Brief wächst, 3.5 s Seite steht da */
 #umschlag{position:fixed;inset:0;z-index:5;display:grid;place-items:center;overflow:hidden;animation:weg .4s 3.45s both}
 #umschlag>svg{width:min(74vw,60vh,520px);overflow:visible;margin-top:12vh}
@@ -78,31 +91,35 @@ a.yt{gap:10px;padding:20px 16px;background:var(--rot);color:#fff;font-size:27px;
 .waechst{transform-origin:200px 4px;animation:waechst .7s 2.85s cubic-bezier(.6,0,.4,1) both}@keyframes waechst{to{transform:translateY(120px) scale(9)}}
 .schriftzug{animation:weg .25s 2.95s both}
 .stiebt{opacity:0;animation:stiebt 1.5s cubic-bezier(.15,.7,.4,1) both}@keyframes stiebt{from{opacity:0;transform:none}12%{opacity:1}65%{opacity:1;transform:translate(var(--x),var(--y)) rotate(var(--d))}to{opacity:0;transform:translate(var(--x),calc(var(--y) + 60px)) rotate(var(--d))}}
-.postkommt .vor #text>*,.postkommt .vor #bild svg{animation-delay:3.4s}
 .wippt,.wiegt,.plopp,.ohr,.blinzelt,.flattert{transform-box:fill-box;transform-origin:50% 100%}
-.wippt{animation:wippt 3.4s ease-in-out infinite}@keyframes wippt{50%{transform:translateY(-6px) rotate(1.5deg)}}
+.wippt{animation:wippt 3.4s ease-in-out infinite}@keyframes wippt{0%,100%{transform:scale(1.025,.975)}30%{transform:translateY(-7px) scale(.985,1.02) rotate(2deg)}50%{transform:scale(1.02,.98)}80%{transform:translateY(-7px) scale(.985,1.02) rotate(-2deg)}}
 .wiegt{animation:wiegt 4.5s ease-in-out infinite}@keyframes wiegt{0%,100%{transform:rotate(-2.5deg)}50%{transform:rotate(2.5deg)}}
-.blinzelt{transform-origin:50% 50%;animation:blinzelt 5s infinite}@keyframes blinzelt{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
+.blinzelt{transform-origin:50% 50%;animation:blinzelt 5s infinite}@keyframes blinzelt{0%,88%,93%,98%,100%{transform:scaleY(1)}90.5%,95.5%{transform:scaleY(.1)}}
 .ohr{transform-origin:20% 30%;animation:wiegt 3s ease-in-out infinite}
 .flattert{transform-origin:50% 50%;animation:flattert .9s ease-in-out infinite}@keyframes flattert{50%{transform:scaleX(.55) translateY(-8px)}}
 .zieht{animation:zieht 26s ease-in-out infinite alternate}@keyframes zieht{to{transform:translateX(50px)}}
 .raucht{animation:raucht 4s ease-in-out infinite}@keyframes raucht{50%{opacity:.45;transform:translateY(-7px)}}
 .glimmt{animation:glimmt 6s ease-in-out infinite}@keyframes glimmt{50%{opacity:.65}}
 .funkelt{animation:glimmt 1.4s ease-in-out infinite}
-.plopp{animation:plopp 1.1s cubic-bezier(.3,1.7,.5,1) both}@keyframes plopp{from{transform:scale(0)}}
+.plopp{animation:plopp 1.1s ease-in both}@keyframes plopp{from{transform:translateY(-150px) rotate(-16deg)}42%{transform:scale(1.22,.74);animation-timing-function:ease-out}60%{transform:translateY(-24px) scale(.92,1.1) rotate(4deg);animation-timing-function:ease-in}76%{transform:scale(1.1,.9)}88%{transform:translateY(-5px)}}
 .faellt{animation:faellt 9s linear infinite}@keyframes faellt{from{translate:0 -60px;opacity:0}15%,80%{opacity:1}to{translate:26px 120px;opacity:0}}
 /* Stube */
 .stube #bild{flex-basis:50vh;max-height:122vw;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 62 152'%3E%3Cdefs%3E%3Cg id='b'%3E%3Cg fill='%23f9d0b0'%3E%3Ccircle cy='-8' r='6'/%3E%3Ccircle cx='7.6' cy='-2.5' r='6'/%3E%3Ccircle cx='4.7' cy='6.5' r='6'/%3E%3Ccircle cx='-4.7' cy='6.5' r='6'/%3E%3Ccircle cx='-7.6' cy='-2.5' r='6'/%3E%3C/g%3E%3Ccircle r='3.6' fill='%23f0909c'/%3E%3C/g%3E%3C/defs%3E%3Cuse href='%23b' x='16' y='38'/%3E%3Cuse href='%23b' x='47' y='114'/%3E%3C/svg%3E") 0 0/42px 103px #fbe3c4}.stube #text{flex:1 0 auto}.stube .knoepfe{margin-top:auto}.eng .stube #bild{flex-basis:36vh}.geschenk #bild{flex-basis:52vh}
 .mass{position:absolute;visibility:hidden;font-size:100px;line-height:1}
 .tipp,.regal,.post{cursor:pointer}
-.huepft{transform-box:fill-box;transform-origin:50% 100%;animation:huepft .75s ease-out}@keyframes huepft{20%{transform:scale(1.12,.86)}45%{transform:translateY(-26px) scale(.95,1.08) rotate(-5deg)}70%{transform:scale(1.08,.92)}85%{transform:translateY(-6px)}}
-.steigt{position:fixed;z-index:6;width:40px;height:40px;margin:-20px;pointer-events:none;animation:steigt 1.1s ease-out both}@keyframes steigt{from{transform:scale(.2);opacity:0}25%{opacity:1}to{transform:translate(var(--x),var(--y)) scale(1.15);opacity:0}}
+.huepft,.kugelt,.tanzt{transform-box:fill-box;transform-origin:50% 100%;animation:huepft .9s ease-out}
+@keyframes huepft{15%{transform:scale(1.18,.78)}42%{transform:translateY(-38px) scale(.9,1.14) rotate(-6deg)}64%{transform:scale(1.14,.84)}80%{transform:translateY(-10px) scale(.97,1.04)}}
+.kugelt{transform-origin:50% 50%;animation-name:kugelt}@keyframes kugelt{15%{transform:translateY(5px) scale(1.14,.82)}60%{transform:translateY(-26px) rotate(360deg) scale(.96,1.06)}78%{transform:rotate(360deg) scale(1.1,.88)}to{transform:rotate(360deg)}}
+.tanzt{animation-name:tanzt}@keyframes tanzt{12%{transform:rotate(-13deg) scale(1.04)}30%{transform:translateY(-12px) rotate(13deg)}48%{transform:rotate(-11deg) scale(1.04)}66%{transform:translateY(-9px) rotate(9deg)}84%{transform:rotate(-4deg)}}
+.ring{position:fixed;z-index:6;width:130px;height:130px;margin:-65px;border:9px solid #ffd257;border-radius:50%;pointer-events:none;animation:ring .6s ease-out both}@keyframes ring{from{transform:scale(.15);opacity:.9}to{transform:scale(1.25);opacity:0}}
+.steigt{position:fixed;z-index:6;width:40px;height:40px;margin:-20px;pointer-events:none;animation:steigt 1.2s cubic-bezier(.15,.7,.4,1) both}@keyframes steigt{from{transform:scale(.1);opacity:0}18%{opacity:1}65%{opacity:1;transform:translate(var(--x),var(--y)) rotate(var(--d)) scale(1.2)}to{transform:translate(var(--x),calc(var(--y) + 26px)) rotate(var(--d)) scale(.7);opacity:0}}
 .lampe{animation:lampe 2.7s ease-in-out infinite}@keyframes lampe{50%{opacity:0}}
 .vorhang{transform-box:fill-box;transform-origin:50% 0;animation:vorhang 7s ease-in-out infinite}.rechts{animation-delay:-3s}@keyframes vorhang{50%{transform:skewX(2deg)}}
 .schneit{animation:schneit 11s linear infinite}@keyframes schneit{to{transform:translateY(232px)}}
 .atmet,.wackelt{transform-box:fill-box;transform-origin:50% 100%;animation:atmet 3.6s ease-in-out infinite}@keyframes atmet{50%{transform:scale(1.03,.97) rotate(1.2deg)}}
 .wackelt{animation:wackelt 3.2s ease-in-out infinite}@keyframes wackelt{0%,55%,100%{transform:none}62%{transform:rotate(-7deg)}69%{transform:translateY(-7px) rotate(6deg)}76%{transform:rotate(-5deg)}84%{transform:translateY(-3px) rotate(3deg)}}
-.lockt{animation:lockt 2.6s ease-in-out infinite}@keyframes lockt{50%{transform:scale(1.025);box-shadow:0 5px 0 #84262b,0 0 0 9px #f0788a44}}
+.lockt{position:relative;overflow:hidden;animation:lockt 3.4s 2.2s ease-in-out infinite}@keyframes lockt{0%,22%,100%{transform:none}5%{transform:scale(1.02,.94)}10%{transform:translateY(-5px) scale(.99,1.04)}16%{transform:scale(1.012,.975)}}
+.lockt::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,#fff0 38%,#ffffff59 50%,#fff0 62%);transform:translateX(-100%);animation:schimmer 3.4s 2.2s ease-in-out infinite}@keyframes schimmer{12%{transform:translateX(-100%)}45%,to{transform:translateX(100%)}}
 @media (orientation:landscape) and (min-width:820px){#app.stube #bild{max-height:none}.stube .knoepfe{margin-top:0}}
 /* Knöpfe mit Zeichen */
 .hoer::before,.rueck::before{content:"";display:inline-block;width:1.15em;height:1.15em;margin-right:.35em;vertical-align:-.22em;background:currentColor;-webkit-mask:var(--b) center/contain no-repeat;mask:var(--b) center/contain no-repeat}
@@ -116,13 +133,6 @@ a.yt{gap:10px;padding:20px 16px;background:var(--rot);color:#fff;font-size:27px;
 .sehreng .lesen .haupt{font-size:22px;padding:6px 2px}
 /* Pfeil: unten geht es weiter */
 .weiterunten .knoepfe::after{content:"";position:absolute;right:-8px;top:-50px;width:50px;height:50px;border-radius:50%;border:3px solid #fff;background:var(--rot) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 9l7 7 7-7' fill='none' stroke='%23fff' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/34px no-repeat;pointer-events:none;animation:runter 1.5s ease-in-out infinite}@keyframes runter{50%{transform:translateY(-9px)}}
-/* Подсказки */
-.thema{display:flex;align-items:center;gap:16px;width:100%;padding:10px 14px 10px 10px;border-radius:26px;border:3px solid var(--rand);background:#fff;text-align:left;font-weight:800;line-height:1.2;box-shadow:0 5px 0 var(--rand)}
-.thema:active{transform:translateY(4px);box-shadow:0 1px 0 var(--rand)}.thema svg{flex:none;width:96px;height:96px;border-radius:20px}
-.thema span{min-width:0;overflow-wrap:break-word}.eng .thema{gap:10px;padding:8px}.eng .thema svg{width:84px;height:84px}.sehreng .thema svg{width:64px;height:64px}.sehreng .thema{font-size:21px}
-.frage::before{content:"?";display:inline-grid;place-items:center;width:1.3em;height:1.3em;margin-right:.35em;border-radius:50%;background:var(--rot);color:#fff;line-height:1}
-.stube .knoepfe .k:not(.haupt){padding:6px 10px}
-.eng .wort .hoer{flex:1 1 auto}.sehreng .wort .hoer{flex:0 0 74px}
 /* Der Geschenkschrank */
 .schrank{background:#fbe3c4}.schrank #text{background:#fbe3c4;padding-left:12px;padding-right:12px}
 .schrank h1,.schrank p{text-align:center;margin-inline:auto}.schrank .knoepfe{background:#fbe3c4;box-shadow:0 -10px 12px #fbe3c4}
@@ -136,19 +146,28 @@ a.yt{gap:10px;padding:20px 16px;background:var(--rot);color:#fff;font-size:27px;
 .nische{display:block;border:3px solid #5b3a2e;border-bottom:0;border-radius:90px 90px 0 0;overflow:hidden;box-shadow:inset 0 10px 0 #0000001a;padding:14px 4px 0}
 .fach:not(.breit) .nische{aspect-ratio:120/112;content-visibility:auto}.nische svg{display:block;width:100%;height:100%;overflow:visible}
 .name{position:relative;z-index:1;flex:1;display:grid;place-items:center;margin:0 -4px;padding:8px 6px 10px;border:3px solid #5b3a2e;border-radius:8px 8px 14px 14px;background:#fff6dc;font-size:22px;font-weight:800;line-height:1.15;box-shadow:0 5px 0 #8d5730}
-button.fach:active{transform:translateY(4px)}
+button.fach:active{transform:translateY(4px) scale(.95);transition-duration:.08s}
 .breit{grid-column:1/-1}.breit .nische svg{height:180px}.breit .nische{padding-top:22px}
-.frisch .nische{box-shadow:0 0 0 6px #ffd257,0 0 34px 12px #fff3a8}.frisch .name{background:#ffd257}.frisch .plopp{animation-delay:.45s}
+.frisch .nische{box-shadow:0 0 0 6px #ffd257,0 0 34px 12px #fff3a8}.frisch .name{background:#ffd257}
+/* Beim Öffnen des Schranks erscheinen die ersten Fächer nacheinander */
+.vor .faecher>:nth-child(-n+8){animation:fachauf .6s calc(.15s + var(--f,0)*75ms) cubic-bezier(.3,1.6,.5,1) backwards}@keyframes fachauf{from{transform:translateY(34px) scale(.8);opacity:0}}
+.faecher>:nth-child(2){--f:1}.faecher>:nth-child(3){--f:2}.faecher>:nth-child(4){--f:3}.faecher>:nth-child(5){--f:4}.faecher>:nth-child(6){--f:5}.faecher>:nth-child(7){--f:6}.faecher>:nth-child(8){--f:7}
+.vor .faecher>.schild{animation:fachauf .6s .3s cubic-bezier(.3,1.6,.5,1) backwards,glanz 5s linear infinite}
 .schild{grid-column:1/-1;justify-self:center;padding:10px 30px;border:3px solid #8d5a12;border-radius:40px;background:linear-gradient(100deg,#ffd257 40%,#fff6c9 50%,#ffd257 60%) 0/300% 100%;font-weight:900;font-size:25px;animation:glanz 5s linear infinite}@keyframes glanz{from{background-position:150% 0}to{background-position:-150% 0}}
+/* Fotos gleiten beim Scrollen sanft heran (nur wo der Browser das kann) */
+@supports (animation-timeline:view()){.mehr figure img{animation:naeher linear both;animation-timeline:view();animation-range:entry 0% cover 45%}@keyframes naeher{from{transform:scale(1.18)}}}
 /* Auspacken */
 .strahlen{animation:dreh 50s linear infinite}@keyframes dreh{to{transform:rotate(360deg)}}
-.kiste{transform-box:fill-box;transform-origin:50% 100%;animation:ruetteln 1.1s ease-in-out both}@keyframes ruetteln{15%,45%,75%{transform:rotate(-5deg)}30%,60%,88%{transform:translateY(-3px) rotate(5deg)}}
-.deckel{transform-box:fill-box;transform-origin:50% 100%;transform:translate(66px,62px) rotate(20deg);animation:deckel 2s ease-out both}@keyframes deckel{0%,8%{transform:none}8%,24%,40%{transform:rotate(-5deg)}16%,32%,48%{transform:translateY(-3px) rotate(5deg)}54%{transform:translateY(5px) scale(1.06,.9)}76%{transform:translate(56px,-130px) rotate(150deg)}}
-.springt{transform-box:fill-box;transform-origin:50% 100%;animation:springt 1.2s 1.05s cubic-bezier(.3,1.5,.5,1) both}@keyframes springt{from{opacity:0;transform:translateY(130px) scale(.05)}15%{opacity:1}}
-.funken{animation:erscheint .5s 1.7s both}@keyframes erscheint{from{opacity:0}}
+/* 0 bis 1.35 s: Paket ruckelt immer stärker und duckt sich, dann springt es auf */
+.paketganz{transform-origin:0 0;animation:ruetteln 1.75s ease-in-out both}@keyframes ruetteln{8%{transform:rotate(-2deg)}16%{transform:rotate(3deg)}25%{transform:rotate(-5deg)}34%{transform:translateY(-3px) rotate(6deg)}43%{transform:rotate(-7deg)}52%{transform:translateY(-5px) rotate(7deg)}60%{transform:none}73%{transform:scale(1.2,.7)}81%{transform:scale(.88,1.18)}91%{transform:scale(1.05,.95)}}
+.deckel{transform-origin:0 -72px;transform:translate(91px,66px) rotate(20deg);animation:deckel 1.2s 1.33s both}@keyframes deckel{0%{transform:none;animation-timing-function:cubic-bezier(.1,.7,.5,1)}45%{transform:translate(112px,-120px) rotate(210deg);animation-timing-function:cubic-bezier(.5,0,.9,.6)}78%{transform:translate(91px,66px) rotate(388deg);animation-timing-function:ease-out}88%{transform:translate(91px,52px) rotate(374deg);animation-timing-function:ease-in}to{transform:translate(91px,66px) rotate(380deg)}}
+.springt{transform-box:fill-box;transform-origin:50% 100%;animation:springt 1.15s 1.36s both}@keyframes springt{0%{opacity:0;transform:translateY(130px) scale(.05);animation-timing-function:cubic-bezier(.1,.7,.4,1)}8%{opacity:1}42%{transform:translateY(-80px) scale(.88,1.16) rotate(-7deg);animation-timing-function:cubic-bezier(.6,0,.9,.6)}64%{transform:scale(1.18,.8);animation-timing-function:ease-out}80%{transform:translateY(-18px) scale(.96,1.05) rotate(3deg);animation-timing-function:ease-in}92%{transform:scale(1.04,.96)}}
+.strahltauf{animation:strahltauf .8s 1.33s cubic-bezier(.2,1.4,.4,1) backwards}@keyframes strahltauf{from{transform:scale(0);opacity:0}}
+.welle{opacity:0;animation:welle .8s 1.36s ease-out}@keyframes welle{from{transform:scale(.1);opacity:1}to{transform:scale(2.6);opacity:0}}
+.funken{animation:erscheint .5s 2.1s both}@keyframes erscheint{from{opacity:0}}
 .konfetti{opacity:0;animation:konfetti 2.8s cubic-bezier(.15,.7,.4,1) both}@keyframes konfetti{from{opacity:0;transform:none}8%{opacity:1}55%{opacity:1;transform:translate(var(--x),var(--y))}to{opacity:0;transform:translate(var(--x),calc(var(--y) + 190px))}}
 .konfetti>*{transform-box:fill-box;transform-origin:50% 50%;rotate:var(--d)}
-.geschenk h1,.geschenk p{text-align:center;margin-inline:auto}.geschenk #text>:is(h1,p){animation:erscheint .6s 1.5s both}
+.geschenk h1,.geschenk p{text-align:center;margin-inline:auto}.geschenk #text>:is(h1,p){animation:fachauf .7s calc(1.75s + var(--n,0)*120ms) cubic-bezier(.3,1.6,.5,1) both}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
 /* nur für die Probe */
 #probe:not([hidden]){display:flex;flex-wrap:wrap;gap:6px;align-items:center;background:#43302a;color:#fff;font-size:14px;padding:4px 8px}
